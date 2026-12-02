@@ -1,0 +1,33 @@
+Rôle de chaque bibliothèque :
+torch : Le moteur PyTorch indispensable pour exécuter et entraîner les modèles Deep Learning.
+
+transformers : La bibliothèque Hugging Face pour charger CamemBERT/RoBERTa, leurs tokenizers et la classe Trainer.
+
+datasets & accelerate : Facilitent la manipulation des jeux de données et l'optimisation de l'entraînement Hugging Face.
+
+scikit-learn : Utile pour le découpage train/test (train_test_split) et le calcul des métriques (accuracy_score, f1_score, confusion_matrix).
+
+pandas, numpy, pyarrow : Pour la manipulation des données et la lecture/écriture efficace au format Parquet.
+
+streamlit : Pour concevoir et déployer
+
+
+
+SHEMA DU PROJET
+=========================================================================
+sentiment-analysis-app/
+├── data/
+│   ├── raw/                  # Données brutes (ex: avis_clients.csv)
+│   └── processed/            # Données nettoyées (ex: dataset.parquet)
+├── notebooks/
+│   └── exploration_fine_tuning.ipynb  # Exploration et entraînement du modèle
+├── src/
+│   ├── __init__.py
+│   ├── data_loader.py        # Fonctions de chargement et pré-traitement
+│   ├── model.py              # Classe pour charger le modèle et prédire le sentiment
+│   └── utils.py              # Fonctions auxiliaires
+├── models/
+│   └── fine_tuned_camembert/ # Poids du modèle et tokenizer sauvegardés
+├── app.py                    # Script principal de l'interface Streamlit
+├── requirements.txt          # Dépendances (torch, transformers, streamlit, etc.)
+└── README.md                 # Description et instructions de lancement

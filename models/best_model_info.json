@@ -1,0 +1,14 @@
+{
+  "name": "BiLSTM v1",
+  "kind": "bilstm",
+  "metrics": {
+    "accuracy": 0.8394244047461981,
+    "f1_macro": 0.7001765751242092,
+    "f1_neutre": 0.44497011952191234
+  },
+  "label_names": [
+    "Négatif",
+    "Neutre",
+    "Positif"
+  ]
+}

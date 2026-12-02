@@ -1,0 +1,14 @@
+# Modèle et NLP
+numpy>=1.24.0
+pandas>=2.0.0
+torch>=2.0.0
+psutil>=5.9.0
+transformers>=4.40.0
+scikit-learn>=1.2.0
+nltk>=3.8.0
+
+# Interface Web
+streamlit>=1.50.0
+plotly>=5.18.0
+openpyxl>=3.1.0
+matplotlib>=3.7.0

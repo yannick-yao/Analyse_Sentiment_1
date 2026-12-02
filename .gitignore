@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Environments
+.venv/
+venv/
+env/
+.senti1ENV/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Streamlit cache
+.streamlit/cache/
+
+# Local database and SQLite sidecar files
+database.sqlite*
+
+# Large evaluation dataset (kept locally)
+/data/Reviews.csv
+
+# Large model weight files (keep model configuration and tokenizer metadata)
+*.pt
+*.pth
+*.safetensors
+
+# Local build output
+.dist/

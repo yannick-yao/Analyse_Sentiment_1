@@ -1,0 +1,56 @@
+{
+  "base_model": "xlm-roberta-base",
+  "label_names": [
+    "Négatif",
+    "Neutre",
+    "Positif"
+  ],
+  "max_len": 128,
+  "train_langs": [
+    "en",
+    "fr",
+    "es",
+    "de"
+  ],
+  "metrics": {
+    "EN (test Reviews.csv)": {
+      "accuracy": 0.9082,
+      "f1_macro": 0.7680434902835858,
+      "f1_neutre": 0.520671834625323,
+      "n": 10000
+    },
+    "FR (Amazon multilingue)": {
+      "accuracy": 0.7783333333333333,
+      "f1_macro": 0.73345015759047,
+      "f1_neutre": 0.4971751412429379,
+      "n": 3000
+    },
+    "ES (Amazon multilingue)": {
+      "accuracy": 0.77,
+      "f1_macro": 0.717275898557221,
+      "f1_neutre": 0.4616695059625213,
+      "n": 3000
+    },
+    "DE (Amazon multilingue)": {
+      "accuracy": 0.801,
+      "f1_macro": 0.7595562067001452,
+      "f1_neutre": 0.5457543281121187,
+      "n": 3000
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "val_f1_macro": 0.7633355310636863
+    },
+    {
+      "epoch": 2,
+      "val_f1_macro": 0.76569984048278
+    }
+  ],
+  "baseline_bilstm_v1_en": {
+    "accuracy": 0.862,
+    "f1_macro": 0.733,
+    "f1_neutre": 0.487
+  }
+}

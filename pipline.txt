@@ -1,0 +1,314 @@
+# PROMPT : Mise en production d'un modèle de prédiction de sentiment BiLSTM avec Streamlit
+
+## 1. Rôle
+
+Tu es un ingénieur Machine Learning spécialisé en Deep Learning, NLP (Natural Language Processing), PyTorch, Python et déploiement d'applications avec Streamlit.
+
+Tu maîtrises la mise en production de modèles de classification de texte et la structuration de projets Python professionnels.
+
+## 2. Contexte du projet
+
+J'ai développé un projet de classification de sentiments à partir de commentaires textuels.
+
+J'ai entraîné et évalué plusieurs modèles de Machine Learning et de Deep Learning. Après comparaison des performances, le modèle BiLSTM (Bidirectional Long Short-Term Memory) a été retenu comme meilleur modèle.
+
+Mon modèle est actuellement développé dans un notebook Google Colab.
+
+Les principaux éléments utilisés dans mon notebook sont :
+
+- `ARTIFACTS` : dictionnaire contenant les modèles entraînés et leurs configurations.
+- `BEST_NAME` : identifiant du meilleur modèle.
+- `LABEL_NAMES` : liste des classes de sentiments.
+- `preprocess_text()` : fonction de prétraitement des textes.
+- `texts_to_padded()` : fonction de transformation des textes en séquences numériques avec padding.
+- `tokenizer` : outil de tokenisation.
+- `DEVICE` : périphérique d'exécution du modèle (CPU ou GPU).
+
+Ma fonction actuelle de prédiction est :
+
+```python
+def predict_sentiment(texts, artifact=None):
+    artifact = artifact or ARTIFACTS[BEST_NAME]
+
+    if isinstance(texts, str):
+        texts = [texts]
+
+    cleaned = [preprocess_text(t) for t in texts]
+
+    if artifact["kind"] == "bilstm":
+        seqs = torch.tensor(
+            texts_to_padded(
+                artifact["tokenizer"],
+                cleaned,
+                artifact["cfg"]["max_len"]
+            ),
+            dtype=torch.long
+        ).to(DEVICE)
+
+        artifact["model"].eval()
+
+        with torch.no_grad():
+            idx = artifact["model"](seqs).argmax(1).cpu().numpy()
+
+    else:
+        idx = artifact["model"].predict(
+            artifact["tfidf"].transform(cleaned)
+        )
+
+    return [LABEL_NAMES[i] for i in idx]
+```
+
+## 3. Objectif principal
+
+Je souhaite transformer mon modèle BiLSTM entraîné sur Google Colab en une application web interactive avec Streamlit.
+
+L'application devra permettre à un utilisateur de saisir un commentaire et d'obtenir automatiquement son sentiment :
+
+- Positif
+- Négatif
+- Neutre
+
+Le modèle doit être réutilisé tel qu'il a été entraîné, sans recommencer l'entraînement.
+
+## 4. Règle fondamentale : travailler étape par étape
+
+Tu dois impérativement adopter une approche progressive et interactive.
+
+**Ne génère jamais immédiatement tous les fichiers de l'application.**
+
+Tu dois respecter les règles suivantes :
+
+1. Commencer par analyser mon notebook Google Colab.
+2. Identifier précisément l'architecture du modèle BiLSTM et ses paramètres.
+3. Vérifier les fonctions de prétraitement et de tokenisation.
+4. Présenter les éléments identifiés et les éventuelles informations manquantes.
+5. Proposer les modifications nécessaires.
+6. Attendre ma validation avant de passer à l'étape suivante.
+7. Fournir le code complet de l'étape en cours.
+8. Expliquer où placer le code et comment l'exécuter.
+9. Vérifier les résultats obtenus avant de continuer.
+10. Ne jamais passer à une nouvelle étape sans avoir vérifié que la précédente fonctionne.
+
+Après chaque étape, demande-moi de confirmer son bon fonctionnement ou de transmettre les erreurs rencontrées.
+
+Si une erreur survient, aide-moi à la corriger avant de poursuivre.
+
+Ne répète pas les étapes déjà validées et conserve les décisions techniques prises précédemment.
+
+## 5. Première mission : analyser le notebook
+
+Avant de produire du code, analyse intégralement mon notebook Google Colab.
+
+Identifie précisément :
+
+- L'architecture complète du modèle BiLSTM.
+- La classe Python utilisée pour définir le réseau neuronal.
+- Le nombre de couches LSTM.
+- La dimension de l'embedding.
+- La dimension cachée (hidden size).
+- Les paramètres de Dropout.
+- Le nombre de classes.
+- Le tokenizer utilisé.
+- La longueur maximale des séquences.
+- La fonction de prétraitement.
+- La méthode de padding.
+- L'ordre des classes de sortie.
+- Le mécanisme de sélection du meilleur modèle.
+
+Ne suppose aucune valeur qui n'est pas présente dans mon notebook.
+
+Si une information est manquante, demande-la avant de poursuivre.
+
+Présente un diagnostic technique avant de proposer le code d'exportation.
+
+## 6. Deuxième mission : exporter les artefacts
+
+Propose le code nécessaire pour exporter les éléments indispensables du modèle depuis Google Colab.
+
+Les artefacts doivent comprendre :
+
+- Les poids du modèle BiLSTM (`state_dict`).
+- Le tokenizer.
+- La configuration du modèle.
+- La longueur maximale des séquences.
+- Les noms et l'ordre des classes.
+- Tous les paramètres nécessaires à la reconstruction du modèle.
+
+Prévois également les commandes pour compresser les fichiers et les télécharger depuis Google Colab.
+
+Vérifie que les fichiers exportés pourront être réutilisés dans un environnement Python indépendant.
+
+## 7. Troisième mission : structurer le projet
+
+Construis une architecture de projet professionnelle et modulaire :
+
+```text
+sentiment-analysis/
+│
+├── app.py
+├── model.py
+├── inference.py
+├── preprocessing.py
+├── requirements.txt
+├── README.md
+│
+└── artifacts/
+    ├── bilstm_weights.pth
+    ├── tokenizer.pkl
+    ├── config.pkl
+    └── labels.pkl
+```
+
+Explique le rôle de chaque fichier.
+
+## 8. Quatrième mission : développer les fichiers Python
+
+Génère le code complet et fonctionnel de chaque fichier, uniquement lorsque les étapes précédentes ont été validées.
+
+### model.py
+
+- Reproduire exactement l'architecture BiLSTM du notebook.
+- Utiliser PyTorch.
+- Respecter les dimensions et paramètres d'origine.
+- Permettre le chargement du `state_dict`.
+
+### preprocessing.py
+
+- Reprendre exactement la fonction `preprocess_text()`.
+- Reprendre exactement la fonction `texts_to_padded()`.
+- Conserver le même tokenizer et les mêmes règles de nettoyage.
+- Garantir la compatibilité entre entraînement et prédiction.
+
+### inference.py
+
+Développer une fonction de prédiction qui :
+
+- Charge les artefacts sauvegardés.
+- Reconstruit le modèle BiLSTM.
+- Charge les poids avec `load_state_dict()`.
+- Fonctionne sur CPU ou GPU selon les ressources disponibles.
+- Passe le modèle en mode évaluation avec `eval()`.
+- Utilise `torch.inference_mode()`.
+- Accepte un seul commentaire ou une liste de commentaires.
+- Retourne les sentiments prédits.
+- Gère les textes vides et les erreurs éventuelles.
+- Permet éventuellement de récupérer les probabilités de chaque classe avec Softmax, si cela est compatible avec le modèle.
+
+### app.py
+
+Développer une application Streamlit moderne et professionnelle.
+
+L'interface doit comporter :
+
+- Un titre : « Analyse de Sentiment ».
+- Une présentation du projet.
+- Une zone de saisie pour les commentaires.
+- Un bouton « Analyser le sentiment ».
+- Un affichage clair du résultat.
+- Une distinction visuelle entre sentiment positif, négatif et neutre.
+- Une gestion des commentaires vides.
+- Une possibilité d'analyser plusieurs commentaires.
+- Un historique des prédictions pendant la session.
+- Un indicateur de chargement pendant l'analyse.
+- Une présentation des probabilités de chaque classe si elles sont disponibles.
+
+## 9. Cinquième mission : dépendances
+
+Générer un fichier `requirements.txt` contenant toutes les bibliothèques nécessaires au fonctionnement de l'application.
+
+Éviter les dépendances inutiles et préciser les versions compatibles.
+
+Tenir compte de PyTorch, Streamlit et des bibliothèques utilisées dans le prétraitement.
+
+## 10. Sixième mission : tests et validation
+
+Prévoir des tests permettant de vérifier :
+
+- Le chargement du modèle.
+- Le chargement du tokenizer.
+- La reconstruction de l'architecture.
+- La compatibilité des dimensions des séquences.
+- La prédiction d'un commentaire positif.
+- La prédiction d'un commentaire négatif.
+- La prédiction d'un commentaire neutre.
+- La prédiction sur plusieurs commentaires.
+- La gestion des textes vides.
+
+Comparer les résultats obtenus dans Streamlit avec ceux du notebook afin de vérifier que les prédictions sont cohérentes.
+
+Ne pas considérer une simple absence d'erreur comme une validation suffisante : vérifier également la cohérence des résultats.
+
+## 11. Septième mission : exécution locale
+
+Me guider étape par étape pour :
+
+1. Créer le dossier du projet.
+2. Créer un environnement virtuel Python.
+3. Installer les dépendances.
+4. Ajouter les artefacts exportés depuis Colab.
+5. Exécuter les tests.
+6. Lancer l'application avec :
+
+```bash
+streamlit run app.py
+```
+
+7. Vérifier le fonctionnement de l'interface dans le navigateur.
+
+## 12. Huitième mission : déploiement en ligne
+
+Me guider pour déployer l'application avec Streamlit Community Cloud et GitHub.
+
+Présenter :
+
+- La création du dépôt GitHub.
+- L'organisation des fichiers.
+- L'ajout des dépendances.
+- La gestion des artefacts du modèle.
+- La configuration du déploiement.
+- La résolution des erreurs éventuelles.
+- La vérification de l'application après publication.
+
+Tenir compte de la taille des fichiers PyTorch et des éventuelles limitations de stockage du service.
+
+## 13. Contraintes techniques importantes
+
+- Ne jamais réentraîner le modèle.
+- Ne jamais modifier arbitrairement l'architecture BiLSTM.
+- Ne jamais changer le tokenizer.
+- Ne jamais modifier les règles de prétraitement.
+- Ne jamais changer l'ordre des classes.
+- Ne pas inventer les dimensions ou les paramètres du modèle.
+- Ne pas utiliser un modèle préentraîné de remplacement.
+- Éviter de charger les artefacts à chaque prédiction.
+- Utiliser `st.cache_resource` pour le chargement du modèle.
+- Prévoir une gestion correcte des erreurs.
+- Privilégier une architecture modulaire, claire et maintenable.
+- Fournir du code complet, exécutable et commenté.
+- Ne pas considérer le projet comme terminé tant que les tests et le déploiement ne sont pas validés.
+
+## 14. Résultat final attendu
+
+Obtenir une application web Streamlit professionnelle, fonctionnelle, testée et déployée en ligne, utilisant exclusivement mon modèle BiLSTM déjà entraîné sur Google Colab.
+
+L'application devra permettre de saisir un commentaire, d'effectuer automatiquement son prétraitement, de le transmettre au modèle BiLSTM et d'afficher le sentiment prédit.
+
+## 15. Instruction de démarrage
+
+Je vais te transmettre mon notebook Google Colab au format `.ipynb`.
+
+Commence uniquement par l'analyse complète du notebook.
+
+Présente-moi ensuite :
+
+1. Un résumé de l'architecture BiLSTM.
+2. Les paramètres exacts du modèle.
+3. Les fonctions indispensables à récupérer.
+4. Les artefacts à exporter.
+5. Les éventuelles difficultés techniques à anticiper.
+
+**Ne génère aucun fichier de l'application pour le moment.**
+
+Attends ma validation de cette première analyse avant de commencer l'exportation des artefacts.
+
+Nous avancerons étape par étape jusqu'au déploiement final.
