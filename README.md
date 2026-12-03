@@ -9,6 +9,12 @@ Les deux modèles prédisent trois classes dans l'ordre `Négatif`, `Neutre`,
 utilise son tokenizer et son prétraitement anglais historiques; il est plus
 léger, mais ses résultats multilingues peuvent être moins fiables.
 
+## Aperçu du tableau de bord
+
+![Vue principale du tableau de bord](screenshots/dashboard_1.png)
+
+![Analyses et graphiques](screenshots/dashboard_2.png)
+
 ## Installation et lancement
 
 Depuis la racine du projet :
